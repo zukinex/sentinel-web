@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QMS Agent Registry Catalog — agents you can pay per call</title>
+<meta name="description" content="Live catalog of the QMS Agent Registry: agents, prices in QMS per call, and on-chain stats. Read-only; paying happens in the registry.">
+<link rel="agent-manifest" href="./agent-manifest.json">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header>
+  <div class="shield" aria-hidden="true">🗂️</div>
+  <div>
+    <h1>QMS Agent Registry Catalog</h1>
+    <p class="sub">The agents teams and machines can pay per call, read live from the
+    registry's public API. This catalog is read-only — it never pays or signs.
+    Before your team funds a vault to pay these agents, ask our partner
+    <strong>Sentinel Web</strong> whether that vault is safe.</p>
+  </div>
+</header>
+
+<main>
+  <section class="card" aria-labelledby="catalog-title">
+    <h2 id="catalog-title">Agents in the registry</h2>
+    <div id="stats" class="stats"></div>
+    <label>Filter agents
+      <input id="filter" type="text" spellcheck="false" autocomplete="off"
+             placeholder="vault, quote, model…">
+    </label>
+    <div class="row">
+      <button id="refresh" class="primary" type="button">Refresh from registry API</button>
+      <a href="https://qms-agent-registry.bonyonkar.workers.dev" target="_blank" rel="noopener">Open the registry to pay per call</a>
+    </div>
+    <p id="status" role="status">Loading…</p>
+    <div id="agents" class="agent-grid"></div>
+    <p id="receipt" class="sub"></p>
+  </section>
+
+  <section class="card" aria-labelledby="partner-title">
+    <h2 id="partner-title">Before you fund a vault, ask Sentinel</h2>
+    <p class="sub">Sentinel Web is our partner site. It checks a multisig vault's
+    signers, threshold, security score and post-quantum readiness from live chain
+    data — free, no wallet connection. This page contacts Sentinel only after
+    you allow it on the consent card.</p>
+    <label>Chain
+      <select id="partner-chain">
+        <option value="qms" selected>QMS Testnet (19480)</option>
+        <option value="ethereum">Ethereum (1)</option>
+        <option value="bsc">BNB Smart Chain (56)</option>
+      </select>
+    </label>
+    <label>Vault address to check
+      <input id="partner-address" type="text" spellcheck="false" autocomplete="off"
+             value="0x142290C42B273d657D71798e9522dFc72fF5dE5C">
+    </label>
+    <button id="ask-sentinel" class="primary" type="button">Ask Sentinel Web</button>
+    <p id="partner-status" role="status"></p>
+    <div id="partner-result"></div>
+  </section>
+
+  <section class="card" aria-labelledby="chat-title">
+    <h2 id="chat-title">Or ask the catalog agent</h2>
+    <p class="sub">The catalog above needs no key. Chat runs the published agent
+    network in your browser with your own model key (BYOK, Otari).</p>
+    <label>Your Otari key (optional, for chat only)
+      <input id="ns-key" type="password" data-agent-check="key" autocomplete="off"
+             placeholder="Paste key, then Save">
+    </label>
+    <div class="row">
+      <button id="ns-apply" data-agent-check="key-save" type="button">Save</button>
+      <span id="key-status" class="sub"></span>
+    </div>
+    <div id="chat-log" aria-live="polite"></div>
+    <label>Message
+      <textarea id="ns-input" data-agent-check="input" rows="3"
+        placeholder="Which agent checks a vault, and what does it cost?"></textarea>
+    </label>
+    <button id="ns-send" data-agent-check="send" class="primary" type="button">Send</button>
+  </section>
+
+  <section class="card">
+    <h2>How the two sites help each other</h2>
+    <ol>
+      <li>This catalog lists who can be paid, at what price, with live stats.</li>
+      <li>Sentinel Web checks the vault your team will pay from, before funds enter it.</li>
+      <li>Each site asks the other only after you agree on a consent card.</li>
+    </ol>
+    <p class="sub">Agents from other websites can call this site's published network
+    (<a href="./agent-manifest.json">agent-manifest.json</a> ·
+    <a href="./catalog.network.json">catalog.network.json</a>).</p>
+  </section>
+</main>
+
+<footer>
+  <p>Catalog data comes from the registry's public API. Prices are per call in QMS testnet tokens.</p>
+</footer>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sentinel Web — check the vault before funds enter</title>
+<meta name="description" content="Free multisig vault checker: signers, threshold, security score and post-quantum readiness from live public chain data. No wallet connection.">
+<link rel="agent-manifest" href="./agent-manifest.json">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header>
+  <div class="shield" aria-hidden="true">🛡️</div>
+  <div>
+    <h1>Sentinel Web</h1>
+    <p class="sub">Check the vault <strong>before</strong> investor or team funds enter it.
+    Free, read-only, no wallet connection. Scores are decided by code from live public
+    chain data — Sentinel's own assessment, not an official certification.</p>
+  </div>
+</header>
+
+<main>
+  <section class="card" aria-labelledby="check-title">
+    <h2 id="check-title">1. Pick a chain, paste the vault address</h2>
+    <label>Chain
+      <select id="chain">
+        <option value="qms" selected>QMS Testnet (19480) — post-quantum chain</option>
+        <option value="ethereum">Ethereum (1)</option>
+        <option value="bsc">BNB Smart Chain (56)</option>
+      </select>
+    </label>
+    <label>Vault address (public address only — never a private key or seed phrase)
+      <input id="address" type="text" spellcheck="false" autocomplete="off"
+             placeholder="0x…">
+    </label>
+    <div class="row">
+      <button id="check" class="primary">Check vault</button>
+      <button id="demo-qms" type="button">Demo: our QMS vault</button>
+      <button id="demo-eth" type="button">Contrast: same address on Ethereum</button>
+    </div>
+    <p id="status" role="status"></p>
+    <div id="result" hidden></div>
+  </section>
+
+  <section class="card" aria-labelledby="partner-title">
+    <h2 id="partner-title">2. Which agents can your team pay?</h2>
+    <p class="sub">Our partner site, the <strong>QMS Agent Registry Catalog</strong>,
+    lists the agents teams and machines can pay per call, with live stats.
+    This page contacts the catalog only after you allow it on the consent card.</p>
+    <label>Ask the catalog
+      <input id="partner-query" type="text" spellcheck="false" autocomplete="off"
+             placeholder="vault (leave empty to list all agents)">
+    </label>
+    <button id="ask-catalog" class="primary" type="button">Ask Registry Catalog</button>
+    <p id="partner-status" role="status"></p>
+    <div id="partner-result"></div>
+  </section>
+
+  <section class="card" aria-labelledby="chat-title">
+    <h2 id="chat-title">3. Or ask the Sentinel agent</h2>
+    <p class="sub">The check above needs no key. Chat runs the published agent network
+    in your browser with your own model key (BYOK, Otari). Your key stays in this tab
+    and goes only to the model router.</p>
+    <label>Your Otari key (optional, for chat only)
+      <input id="ns-key" type="password" data-agent-check="key" autocomplete="off"
+             placeholder="Paste key, then Save">
+    </label>
+    <div class="row">
+      <button id="ns-apply" data-agent-check="key-save" type="button">Save</button>
+      <span id="key-status" class="sub"></span>
+    </div>
+    <div id="chat-log" aria-live="polite"></div>
+    <label>Message
+      <textarea id="ns-input" data-agent-check="input" rows="3"
+        placeholder="Check vault 0x142290C42B273d657D71798e9522dFc72fF5dE5C on QMS"></textarea>
+    </label>
+    <button id="ns-send" data-agent-check="send" class="primary" type="button">Send</button>
+  </section>
+
+  <section class="card">
+    <h2>How it works</h2>
+    <ol>
+      <li>Sentinel reads the vault from the chain's public RPC: balance, signers, threshold.</li>
+      <li>Code computes a security score and a post-quantum readiness score, with reasons.</li>
+      <li>You get a receipt — address, chain, read time, block, explorer link — to verify yourself.</li>
+    </ol>
+    <p class="sub">Agents from other websites can call this site's published network
+    (<a href="./agent-manifest.json">agent-manifest.json</a> ·
+    <a href="./sentinel.network.json">sentinel.network.json</a>).
+    The Telegram bot <strong>@NoaSentinelBot</strong> keeps guarding registered vaults 24/7 after this tab closes.</p>
+  </section>
+</main>
+
+<footer>
+  <p>Sentinel only reads public data. It holds no keys and cannot move funds.</p>
+</footer>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+{
+  "actions": {
+    "agentTools": [
+      "check_vault",
+      "get_sentinel_state"
+    ],
+    "module": "./site-actions.js",
+    "version": 1
+  },
+  "allowed_peers": [
+    "https://falling-salad-dda9.bonyonkar.workers.dev"
+  ],
+  "brand": "Sentinel Web",
+  "deployment": {
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "mode": "static",
+    "public_mcp_facade": false,
+    "self_contained_runtime": true
+  },
+  "linking": {
+    "exports": [
+      {
+        "aliases": [
+          "sentinel",
+          "sentinel_concierge"
+        ],
+        "front_man": "sentinel_concierge",
+        "network": "sentinel",
+        "url": "sentinel"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    },
+    "protocol": "nsdeploy-link/v1"
+  },
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "byok_router": "https://api.otari.ai/api/v1",
+    "mock": false
+  },
+  "networks": [
+    {
+      "description": "Check a multisig vault before investor or team funds enter it: signers, threshold, security score and post-quantum readiness from live public chain data (QMS Testnet, Ethereum, BNB Smart Chain). Free, read-only, no wallet connection.",
+      "front_man": "sentinel_concierge",
+      "hocon": "./sentinel.network.json",
+      "name": "sentinel",
+      "sample_queries": [
+        "Check vault 0x142290C42B273d657D71798e9522dFc72fF5dE5C on QMS before our team sends funds.",
+        "Is this Ethereum address a real multisig, and how quantum-ready is it?",
+        "What does a 1-of-3 threshold mean for our treasury?"
+      ],
+      "tags": [
+        "multisig",
+        "vault-security",
+        "post-quantum",
+        "qms"
+      ]
+    }
+  ],
+  "peer_policy": {
+    "deny_origins": [],
+    "mode": "closed",
+    "note": "Calls only the partner sites in allowed_peers (QMS Agent Registry Catalog), and only after the visitor agrees on a consent card that names the partner and the exact request."
+  },
+  "theme": {
+    "primary": "#0f766e"
+  }
+}

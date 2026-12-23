@@ -1,0 +1,55 @@
+{
+  "actions": {
+    "agentTools": ["list_agents", "get_registry_stats", "get_catalog_state"],
+    "module": "./site-actions.js",
+    "version": 1
+  },
+  "allowed_peers": ["https://dry-bird-599f.bonyonkar.workers.dev"],
+  "brand": "QMS Agent Registry Catalog",
+  "deployment": {
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "mode": "static",
+    "public_mcp_facade": false,
+    "self_contained_runtime": true
+  },
+  "linking": {
+    "exports": [
+      {
+        "aliases": ["catalog", "catalog_concierge"],
+        "front_man": "catalog_concierge",
+        "network": "catalog",
+        "url": "catalog"
+      }
+    ],
+    "imports": [],
+    "link_updates": { "mode": "browser-local" },
+    "protocol": "nsdeploy-link/v1"
+  },
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "byok_router": "https://api.otari.ai/api/v1",
+    "mock": false
+  },
+  "networks": [
+    {
+      "description": "List the agents teams and machines can pay per call in the QMS Agent Registry, with prices and live stats. Partner Sentinel Web checks the vault before funds enter it.",
+      "front_man": "catalog_concierge",
+      "hocon": "./catalog.network.json",
+      "name": "catalog",
+      "sample_queries": [
+        "Which agent checks a multisig vault, and what does one call cost?",
+        "How many paid calls has the registry done, and what is the volume?",
+        "Before we fund our team vault, ask Sentinel Web if it is safe."
+      ],
+      "tags": ["agent-catalog", "pay-per-call", "qms", "multisig"]
+    }
+  ],
+  "peer_policy": {
+    "deny_origins": [],
+    "mode": "closed",
+    "note": "Calls only the partner sites in allowed_peers (Sentinel Web), and only after the visitor agrees on a consent card that names the partner and the exact request."
+  },
+  "theme": { "primary": "#0f766e" }
+}
