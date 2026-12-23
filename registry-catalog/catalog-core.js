@@ -4,9 +4,9 @@
 export const REGISTRY_BASE = "https://qms-agent-registry.bonyonkar.workers.dev";
 export const SENTINEL_PARTNER = {
   label: "Sentinel Web",
-  origin: "https://dry-bird-599f.bonyonkar.workers.dev",
-  networkUrl: "https://dry-bird-599f.bonyonkar.workers.dev/sentinel",
-  actionsModule: "https://dry-bird-599f.bonyonkar.workers.dev/site-actions.js",
+  origin: "https://sentinel-vault-check.bonyonkar.workers.dev",
+  networkUrl: "https://sentinel-vault-check.bonyonkar.workers.dev/sentinel",
+  actionsModule: "https://sentinel-vault-check.bonyonkar.workers.dev/site-actions.js",
 };
 
 const str = v => (typeof v === "string" ? v : "");

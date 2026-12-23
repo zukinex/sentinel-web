@@ -1,7 +1,7 @@
 # QMS Agent Registry Catalog — partner site (online)
 
-Produksi: https://falling-salad-dda9.bonyonkar.workers.dev
-Partner Sentinel: https://dry-bird-599f.bonyonkar.workers.dev
+Produksi: https://qms-registry-catalog.bonyonkar.workers.dev
+Partner Sentinel: https://sentinel-vault-check.bonyonkar.workers.dev
 
 Partner site untuk Sentinel Web di Open Agentic Web Challenge. Katalog ini
 menampilkan agent yang bisa dibayar per panggilan di QMS Agent Registry,
@@ -48,7 +48,7 @@ node test-browser.mjs   # 6 tes: render katalog, kartu izin, decline, allow dua 
 - `agent-runtime.js` — runtime agent browser minimal (BYOK Otari)
 - `agent-manifest.json`, `catalog.network.json`, `links.json` — file publik
   spec Open Agentic Web; front agent `catalog_concierge`, partner
-  `https://dry-bird-599f.bonyonkar.workers.dev/sentinel` di tools + `link_labels`,
+  `https://sentinel-vault-check.bonyonkar.workers.dev/sentinel` di tools + `link_labels`,
   `allowed_peers` hanya origin Sentinel, peer policy closed
 - `server.mjs` — server statis lokal + proxy baca-saja API registry
 - `test.mjs`, `test-browser.mjs` — tes

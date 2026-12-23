@@ -1,7 +1,7 @@
 # Sentinel Web — online
 
-Produksi: https://dry-bird-599f.bonyonkar.workers.dev
-Partner katalog: https://falling-salad-dda9.bonyonkar.workers.dev
+Produksi: https://sentinel-vault-check.bonyonkar.workers.dev
+Partner katalog: https://qms-registry-catalog.bonyonkar.workers.dev
 
 Website sendiri untuk Open Agentic Web Challenge: cek keamanan vault multisig
 **sebelum** investor/tim memasukkan dana. Gratis, tanpa connect wallet,
@@ -62,7 +62,7 @@ Kontras itu memang peringatannya.
   Sentinel memanggil katalog dan katalog memanggil Sentinel, dua-duanya
   hanya setelah kartu persetujuan (nama partner, host, request persis).
   Decline = tidak ada yang di-fetch. URL partner produksi
-  (`https://falling-salad-dda9.bonyonkar.workers.dev/catalog`,
+  (`https://qms-registry-catalog.bonyonkar.workers.dev/catalog`,
   `allowed_peers` origin itu saja).
 - Tes: Sentinel 18/18 PASS, katalog 16/16 PASS, browser asli 6/6 PASS
   (render live, kartu izin, decline, allow dua arah: katalog→Sentinel

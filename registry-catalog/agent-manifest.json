@@ -4,7 +4,7 @@
     "module": "./site-actions.js",
     "version": 1
   },
-  "allowed_peers": ["https://dry-bird-599f.bonyonkar.workers.dev"],
+  "allowed_peers": ["https://sentinel-vault-check.bonyonkar.workers.dev"],
   "brand": "QMS Agent Registry Catalog",
   "deployment": {
     "browser_mock": false,

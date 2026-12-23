@@ -81,10 +81,10 @@ await t("manifest + network files consistent", async () => {
     assert.ok(network.tools.some(x => x.name === tool) || /^https?:\/\//.test(tool),
       `tool ${tool} defined in network or partner URL`);
   }
-  assert.ok(front.tools.includes("https://falling-salad-dda9.bonyonkar.workers.dev/catalog"), "catalog partner declared");
-  assert.equal(network.link_labels["https://falling-salad-dda9.bonyonkar.workers.dev/catalog"], "QMS Agent Registry Catalog");
+  assert.ok(front.tools.includes("https://qms-registry-catalog.bonyonkar.workers.dev/catalog"), "catalog partner declared");
+  assert.equal(network.link_labels["https://qms-registry-catalog.bonyonkar.workers.dev/catalog"], "QMS Agent Registry Catalog");
   assert.ok(manifest.llm_router.base_url.startsWith("https://"));
-  assert.deepEqual(manifest.allowed_peers, ["https://falling-salad-dda9.bonyonkar.workers.dev"]);
+  assert.deepEqual(manifest.allowed_peers, ["https://qms-registry-catalog.bonyonkar.workers.dev"]);
   assert.equal(manifest.peer_policy.mode, "closed");
 });
 

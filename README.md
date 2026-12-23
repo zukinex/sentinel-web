@@ -7,17 +7,19 @@ agent network that runs in the visitor's browser, and each can call the other
 only after the visitor approves a consent card naming the partner, the host,
 and the exact request.
 
-- **Sentinel Web** — https://dry-bird-599f.bonyonkar.workers.dev
+- **Sentinel Web** — https://sentinel-vault-check.bonyonkar.workers.dev
   Pick a chain (QMS Testnet 19480, Ethereum, BNB Smart Chain), paste a vault
   address, get a security score and a post-quantum readiness score with
   reasons, a verdict, risk flags, and an evidence receipt (address, chain,
   read time, block number, explorer link). Free, no wallet connection, no AI
   key needed for the check. Code decides the score; a model only explains.
   Scores are Sentinel's own assessment, not an official certification.
-- **QMS Agent Registry Catalog** — https://falling-salad-dda9.bonyonkar.workers.dev
+- **QMS Agent Registry Catalog** — https://qms-registry-catalog.bonyonkar.workers.dev
   Live catalog of agents payable per call in the QMS Agent Registry
   (https://qms-agent-registry.bonyonkar.workers.dev), read from its public
   API. Read-only: the catalog never pays, signs, or holds an API key.
+
+Rename in progress: sites currently live at dry-bird-599f / falling-salad-dda9 workers.dev; the names above are the target after redeploy from this repo.
 
 The two answer one flow together: the catalog says which agents a team can
 pay, Sentinel Web says whether the team vault that would pay is safe before

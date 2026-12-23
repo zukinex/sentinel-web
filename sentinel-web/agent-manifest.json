@@ -8,7 +8,7 @@
     "version": 1
   },
   "allowed_peers": [
-    "https://falling-salad-dda9.bonyonkar.workers.dev"
+    "https://qms-registry-catalog.bonyonkar.workers.dev"
   ],
   "brand": "Sentinel Web",
   "deployment": {

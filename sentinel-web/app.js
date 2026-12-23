@@ -5,8 +5,8 @@ import { callPartnerWithConsent, consentCard } from "./partner.js";
 
 const CATALOG_PARTNER = {
   label: "QMS Agent Registry Catalog",
-  origin: "https://falling-salad-dda9.bonyonkar.workers.dev",
-  actionsModule: "https://falling-salad-dda9.bonyonkar.workers.dev/site-actions.js",
+  origin: "https://qms-registry-catalog.bonyonkar.workers.dev",
+  actionsModule: "https://qms-registry-catalog.bonyonkar.workers.dev/site-actions.js",
 };
 
 const $ = id => document.getElementById(id);

@@ -64,18 +64,18 @@ await t("catalog manifest + network consistent, partner Sentinel declared", asyn
   assert.equal(entry.name, "catalog");
   const front = network.tools.find(x => x.name === entry.front_man);
   assert.ok(front?.instructions);
-  assert.ok(front.tools.includes("https://dry-bird-599f.bonyonkar.workers.dev/sentinel"), "partner URL in front tools");
-  assert.equal(network.link_labels["https://dry-bird-599f.bonyonkar.workers.dev/sentinel"], "Sentinel Web");
-  assert.deepEqual(manifest.allowed_peers, ["https://dry-bird-599f.bonyonkar.workers.dev"]);
+  assert.ok(front.tools.includes("https://sentinel-vault-check.bonyonkar.workers.dev/sentinel"), "partner URL in front tools");
+  assert.equal(network.link_labels["https://sentinel-vault-check.bonyonkar.workers.dev/sentinel"], "Sentinel Web");
+  assert.deepEqual(manifest.allowed_peers, ["https://sentinel-vault-check.bonyonkar.workers.dev"]);
   assert.equal(manifest.peer_policy.mode, "closed");
 });
 await t("sentinel manifest + network declare catalog partner back", async () => {
   const manifest = JSON.parse(await readFile(new URL("../sentinel-web/agent-manifest.json", import.meta.url)));
   const network = JSON.parse(await readFile(new URL("../sentinel-web/sentinel.network.json", import.meta.url)));
-  assert.deepEqual(manifest.allowed_peers, ["https://falling-salad-dda9.bonyonkar.workers.dev"]);
+  assert.deepEqual(manifest.allowed_peers, ["https://qms-registry-catalog.bonyonkar.workers.dev"]);
   const front = network.tools.find(x => x.name === "sentinel_concierge");
-  assert.ok(front.tools.includes("https://falling-salad-dda9.bonyonkar.workers.dev/catalog"));
-  assert.equal(network.link_labels["https://falling-salad-dda9.bonyonkar.workers.dev/catalog"], "QMS Agent Registry Catalog");
+  assert.ok(front.tools.includes("https://qms-registry-catalog.bonyonkar.workers.dev/catalog"));
+  assert.equal(network.link_labels["https://qms-registry-catalog.bonyonkar.workers.dev/catalog"], "QMS Agent Registry Catalog");
 });
 
 // --- unit: agent runtime scripted ---
